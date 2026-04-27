@@ -1,0 +1,33 @@
+@use '../index' as *;
+.pricing{
+  &__table{width:100%;border-collapse:collapse;}
+  &__thead{display:none;
+    @include tablet{display:table-header-group;
+      th{font-size:12px;color:$color-text-light;font-weight:500;text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid $color-border;}}}
+  &__tbody{display:block;@include tablet{display:table-row-group;}}
+  &__row{
+    display:flex;flex-wrap:wrap;align-items:center;padding:14px 0;gap:6px 12px;border-bottom:1px solid $color-border;
+    &:first-child{border-top:1px solid $color-border;}
+    @include tablet{display:table-row;border:none;padding:0;gap:0;flex-wrap:unset;align-items:unset;
+      &:first-child{border-top:none;}
+      td{padding:16px 12px 16px 0;border-bottom:1px solid $color-border;vertical-align:middle;font-size:14px;}}
+  }
+  &__service-name{display:block;width:100%;font-size:14px;font-weight:500;@include tablet{display:table-cell;width:auto;}}
+  &__price{display:block;font-size:14px;font-weight:600;min-width:90px;@include tablet{display:table-cell;white-space:nowrap;min-width:unset;}}
+  &__time{display:block;font-size:13px;color:$color-text-light;flex:1;@include tablet{display:table-cell;white-space:nowrap;flex:unset;}}
+  &__action{display:block;margin-left:auto;@include tablet{display:table-cell;vertical-align:middle;text-align:right;margin-left:0;}}
+  &__order-btn{
+    display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:$color-primary;color:$color-white;
+    border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap;
+    border:none;cursor:pointer;font-family:inherit;
+    transition:background $transition,transform $transition;
+    &:hover{background:$color-primary-dark;transform:translateX(2px);}
+  }
+  &__note{font-size:13px;color:$color-text-light;line-height:1.5;margin-top:16px;margin-bottom:12px;}
+  &__proposal{
+    display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:$color-primary;
+    transition:gap $transition;svg{transition:transform $transition;}
+    &:hover{gap:10px;svg{transform:translateX(3px);}}
+  }
+  @include tablet{&__table{display:table;}}
+}

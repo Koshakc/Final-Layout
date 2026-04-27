@@ -1,0 +1,10 @@
+@use '../index' as *;
+.header{background:$color-white;border-bottom:2px solid $color-border;position:sticky;top:0;z-index:80;
+  @include tablet{display:none;}
+  &__inner{display:flex;align-items:center;gap:12px;padding:14px 16px;}
+  &__burger{@include icon-btn(40px);}
+  &__logo{height:28px;width:auto;}
+  &__actions{display:flex;align-items:center;gap:8px;margin-left:auto;}
+  &__action-btn{@include icon-btn(40px);
+    &--ghost{background:transparent;color:$color-text;&:hover{background:$color-border;transform:none;}}}
+}

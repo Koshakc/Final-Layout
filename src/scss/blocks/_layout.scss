@@ -1,0 +1,32 @@
+@use '../index' as *;
+.layout{display:flex;flex:1;@include tablet{flex-direction:row;}}
+
+.desktop-sidebar{
+  display:none;width:$sidebar-width;flex-shrink:0;background:$color-white;
+  border-right:2px solid $color-border;flex-direction:column;
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  @include tablet{display:flex;}
+
+  &__logo-wrap{padding:20px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid $color-border;flex-shrink:0;min-height:80px;}
+  &__logo{height:34px;width:auto;}
+  &__search-btn{@include icon-btn(40px);}
+
+  &__nav{padding:4px 0;}
+  &__nav-item{
+    display:block;padding:13px 24px;font-size:15px;font-weight:500;color:$color-text;
+    border-left:3px solid transparent;
+    transition:color $transition,border-color $transition,background $transition;
+    &:hover{color:$color-primary;background:rgba($color-primary,.04);}
+    &--active{border-left-color:$color-accent-teal;}
+  }
+
+  &__footer{padding:24px 20px;margin-top:auto;border-top:1px solid $color-border;flex-shrink:0;}
+  &__footer-inner{white-space:nowrap;}
+  &__actions{display:flex;gap:10px;margin-bottom:14px;}
+  &__action-btn{@include icon-btn(40px);&:hover{transform:scale(1.06);}}
+  &__email{font-size:13px;color:$color-text;margin-bottom:6px;}
+  &__phone{font-size:20px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;}
+  &__langs{display:flex;gap:10px;}
+  &__lang{font-size:13px;color:$color-text-light;font-weight:500;transition:color $transition;
+    &:hover{color:$color-primary;}&--active{color:$color-text;font-weight:700;}}
+}

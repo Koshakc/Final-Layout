@@ -1,0 +1,22 @@
+@use 'variables' as *;
+@mixin tablet  { @media (min-width: #{$bp-tablet})  { @content; } }
+@mixin desktop { @media (min-width: #{$bp-desktop}) { @content; } }
+@mixin wide    { @media (min-width: #{$bp-wide})    { @content; } }
+@mixin icon-btn($size: 40px) {
+  width: $size; height: $size; background: $color-primary; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; flex-shrink: 0; border: none; cursor: pointer;
+  transition: background $transition, transform $transition;
+  &:hover { background: $color-primary-dark; }
+}
+@mixin arrow-circle($size: 32px) {
+  width: $size; height: $size; border: 2px solid $color-primary; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: $color-primary; flex-shrink: 0;
+  transition: background $transition, color $transition;
+}
+@mixin scroll-track {
+  display: flex; gap: 12px; overflow-x: auto;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px;
+  &::-webkit-scrollbar { display: none; }
+}

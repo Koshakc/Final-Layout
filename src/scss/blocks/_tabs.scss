@@ -1,0 +1,16 @@
+@use '../index' as *;
+.tabs{
+  border-bottom:2px solid $color-border;padding:16px 16px 0;
+  @include tablet{padding:24px 40px 0;}
+  &__list{display:flex;overflow-x:auto;scrollbar-width:none;gap:4px;
+    &::-webkit-scrollbar{display:none;}
+    @include tablet{flex-wrap:wrap;overflow:visible;}}
+  &__item{
+    padding:10px 14px;font-size:14px;font-weight:500;color:$color-text-light;
+    border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer;white-space:nowrap;
+    transition:color $transition,border-color $transition;
+    @include tablet{font-size:15px;padding:12px 18px;}
+    &:hover{color:$color-text;}
+    &--active{color:$color-text;border-bottom-color:$color-primary;font-weight:600;}
+  }
+}

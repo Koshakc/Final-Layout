@@ -1,0 +1,23 @@
+@use '../index' as *;
+.section{
+  padding:0 16px 32px;
+  @include tablet{padding:0 40px 40px;}
+  &__title{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:$color-text-light;margin-bottom:16px;padding-top:4px;
+    @include tablet{font-size:12px;letter-spacing:2px;}}
+}
+.brands{
+  &__track{@include scroll-track;@include tablet{display:none;}}
+  &__grid{display:none;@include tablet{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}@include desktop{grid-template-columns:repeat(3,1fr);}}
+}
+.brand-card{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;background:$color-white;border:2px solid $color-border;border-radius:8px;
+  min-width:180px;cursor:pointer;flex-shrink:0;gap:12px;
+  transition:border-color $transition,box-shadow $transition;
+  .brands__grid &{min-width:unset;flex-shrink:unset;}
+  &:hover{border-color:$color-primary;box-shadow:0 4px 16px rgba($color-primary,.12);
+    .brand-card__arrow{background:$color-primary;color:$color-white;}}
+  &__img{height:28px;width:auto;object-fit:contain;@include desktop{height:32px;}}
+  &__arrow{@include arrow-circle(32px);}
+  &--extra{display:none !important;&.brand-card--visible{display:flex !important;}}
+}

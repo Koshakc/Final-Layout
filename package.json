@@ -1,0 +1,12 @@
+{
+  "name": "cps-landing",
+  "version": "1.0.0",
+  "description": "CPS Service Center landing page",
+  "scripts": {
+    "build": "sass src/scss/main.scss dist/css/main.css --style=compressed --no-source-map",
+    "dev": "sass src/scss/main.scss dist/css/main.css --watch --style=expanded"
+  },
+  "devDependencies": {
+    "sass": "^1.99.0"
+  }
+}

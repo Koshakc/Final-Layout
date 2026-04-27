@@ -1,0 +1,17 @@
+@use '../index' as *;
+.intro{
+  padding:24px 16px;display:flex;gap:24px;align-items:flex-start;
+  @include tablet{padding:28px 40px;}
+  &__text{flex:1;
+    p{font-size:14px;line-height:1.65;color:$color-text;margin-bottom:10px;@include tablet{font-size:15px;}}}
+  &__more{
+    display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:$color-primary;
+    transition:gap $transition;svg{transition:transform $transition;}
+    &:hover{gap:10px;svg{transform:translateX(3px);}}
+  }
+  &__image{
+    width:200px;flex-shrink:0;display:none;border-radius:8px;overflow:hidden;
+    @include tablet{display:block;}
+    img{width:100%;height:100%;object-fit:cover;}
+  }
+}
